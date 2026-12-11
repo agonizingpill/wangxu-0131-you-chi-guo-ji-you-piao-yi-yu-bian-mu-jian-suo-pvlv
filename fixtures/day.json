@@ -1,0 +1,133 @@
+{
+  "catalog": {
+    "postage_issues": [
+      {
+        "code": "SC-WIN-38",
+        "country": "SC",
+        "period": 1938,
+        "face_value": 20,
+        "horizontal": 13.5,
+        "vertical": 14.25,
+        "printing": "铜版",
+        "reference": "未裁档边上册 12 号"
+      }
+    ],
+    "philatelic_names": [
+      {
+        "code": "NAME-FR",
+        "issue": "SC-WIN-38",
+        "locale": "fr",
+        "phrase": "Fête du fleuve",
+        "source": "Exchange annotation 14",
+        "certainty": 0.97,
+        "scope": "issue"
+      },
+      {
+        "code": "NAME-DE",
+        "issue": "SC-WIN-38",
+        "locale": "de",
+        "phrase": "Die Flussfeier",
+        "source": "Sample register 38",
+        "certainty": 0.92,
+        "scope": "issue"
+      }
+    ],
+    "translations": [
+      {
+        "code": "BR-FR-DE",
+        "left_name": "NAME-FR",
+        "right_name": "NAME-DE",
+        "decision": "same",
+        "witness": "排印铭记和横齿",
+        "left_seen": 1,
+        "right_seen": 1
+      }
+    ],
+    "numbering": [
+      {
+        "code": "LEAF-26",
+        "bridge": "BR-FR-DE",
+        "publisher": "North Ledger",
+        "serial": "246B",
+        "edition": 26,
+        "page": 73,
+        "bridge_seen": 1,
+        "valid_from": 20250101
+      }
+    ],
+    "adjudications": [
+      {
+        "code": "STALL-19",
+        "leaf": "LEAF-26",
+        "issue": "SC-WIN-38",
+        "leaf_seen": 1,
+        "issue_seen": 1,
+        "h": 13.5,
+        "v": 14.25,
+        "buyer_alias": "灶山摊位交换单"
+      }
+    ]
+  },
+  "steps": [
+    [
+      "测量换轴复核",
+      "compare-perforations",
+      "viewer",
+      {
+        "country": "SC",
+        "h": 14.25,
+        "v": 13.5
+      },
+      {
+        "status": "axes_review"
+      }
+    ],
+    [
+      "接待去掉重音查询法语题签",
+      "find-collector-name",
+      "viewer",
+      {
+        "locale": "fr",
+        "query": "Fete du fleuve"
+      },
+      {
+        "status": "resolved"
+      }
+    ],
+    [
+      "复验摊位核签",
+      "check-inspection-receipt",
+      "operator",
+      {
+        "code": "STALL-19"
+      },
+      {
+        "status": "ready",
+        "edition": 26
+      }
+    ],
+    [
+      "撤消目录页",
+      "withdraw-catalog-leaf",
+      "admin",
+      {
+        "code": "LEAF-26",
+        "if_revision": 1
+      },
+      {
+        "withdrawn": 1
+      }
+    ],
+    [
+      "摊位旧核签失效",
+      "check-inspection-receipt",
+      "viewer",
+      {
+        "code": "STALL-19"
+      },
+      {
+        "status": "superseded"
+      }
+    ]
+  ]
+}
