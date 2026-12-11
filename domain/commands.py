@@ -1,5 +1,5 @@
 """Operating permissions and route names for the service."""
-from domain import postage_issues, philatelic_names, translations, numbering, adjudications
+from domain import postage_issues, philatelic_names, translations, numbering, adjudications, print_runs
 
 ALL = ('admin', 'operator', 'viewer')
 TEAM = ('admin', 'operator')
@@ -41,6 +41,10 @@ OPERATIONS = {
     'revisions-inspection-receipt': (adjudications.revisions, TEAM),
     'get-inspection-receipt': (adjudications.current, ALL),
     'check-inspection-receipt': (adjudications.evaluate, ALL),
+    'preview-print-run': (print_runs.preview, TEAM),
+    'submit-print-run': (print_runs.submit, TEAM),
+    'get-print-run': (print_runs.current, ALL),
+    'browse-print-run': (print_runs.browse, ALL),
 }
 
 # Mutable evidence, revocations and revisions must be checked on every request.

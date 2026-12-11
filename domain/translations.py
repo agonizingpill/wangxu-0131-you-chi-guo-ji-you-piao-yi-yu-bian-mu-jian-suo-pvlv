@@ -124,11 +124,14 @@ def values_for_filter(column, body):
 
 
 def evaluate(conn, body, role):
-    bridge = require(conn, TABLE, read(body, 'code', 'code'), live=True)
+    # A withdrawn bridge is stale evidence, not a missing reference: callers such
+    # as the catalog lookup must be able to skip it and fall back to an older
+    # edition whose certificate is still valid.
+    bridge = require(conn, TABLE, read(body, 'code', 'code'))
     left = require(conn, 'philatelic_names', bridge['left_name'])
     right = require(conn, 'philatelic_names', bridge['right_name'])
     issue = require(conn, 'postage_issues', left['issue'])
-    stale = left['withdrawn'] or right['withdrawn'] or issue['withdrawn'] or (
+    stale = bridge['withdrawn'] or left['withdrawn'] or right['withdrawn'] or issue['withdrawn'] or (
         left['revision'], right['revision']) != (bridge['left_seen'], bridge['right_seen'])
     valid = not stale and bridge['decision'] == 'same' and left['issue'] == right['issue']
     return {'status': 'aligned' if valid else 'stale_bridge' if stale else 'not_equivalent',

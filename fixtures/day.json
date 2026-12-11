@@ -107,6 +107,53 @@
       }
     ],
     [
+      "印次预览定班",
+      "preview-print-run",
+      "operator",
+      {
+        "publisher": "North Ledger",
+        "use_on": 20260329,
+        "serials": [
+          "246B"
+        ]
+      },
+      {
+        "shift": "early",
+        "page_count": 1,
+        "missing_count": 0
+      }
+    ],
+    [
+      "交印密封印次",
+      "submit-print-run",
+      "operator",
+      {
+        "code": "RUN-1",
+        "publisher": "North Ledger",
+        "use_on": 20260329,
+        "shift": "early",
+        "serials": [
+          "246B"
+        ]
+      },
+      {
+        "status": "sealed",
+        "shift": "early",
+        "page_count": 1
+      }
+    ],
+    [
+      "按印次对回纸上页码",
+      "get-print-run",
+      "viewer",
+      {
+        "code": "RUN-1"
+      },
+      {
+        "page_count": 1
+      }
+    ],
+    [
       "撤消目录页",
       "withdraw-catalog-leaf",
       "admin",
